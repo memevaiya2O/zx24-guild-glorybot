@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZX24 Glory Login</title>
+<style>body{font-family:system-ui;background:#0b1020;color:#e8ecf8;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}.card{background:#141b33;padding:28px;border-radius:16px;width:340px;box-shadow:0 10px 40px #0008}h1{margin:0 0 6px;font-size:22px}input{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px solid #2a355e;background:#0d1328;color:#fff;box-sizing:border-box}button{width:100%;padding:11px;border:0;border-radius:8px;background:#22c55e;color:#04120a;font-weight:700;cursor:pointer;margin-top:8px}.msg{min-height:20px;font-size:13px;margin-top:10px;color:#fca5a5}.sub{color:#8ea0c9;font-size:13px}</style></head>
+<body><div class="card"><h1>⚡ ZX24 BR RANK GLORY</h1><p class="sub">Guild: <b>3107862595</b> · BD · OB55</p>
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<button onclick="login()">Login</button><button onclick="register()" style="background:#38bdf8">Register (20 credits)</button>
+<div class="msg" id="m"></div><p class="sub">API: <span id="ping">checking...</span></p></div>
+<script>
+async function ping(){try{let r=await fetch('/api/ping');let j=await r.json();document.getElementById('ping').textContent=j.pong?'online ✅':'down'}catch(e){document.getElementById('ping').textContent='offline ❌'}}
+async function login(){let u=document.getElementById('u').value,p=document.getElementById('p').value;let r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});let j=await r.json();document.getElementById('m').textContent=j.ok?'Login OK → dashboard':(j.error||'failed');if(j.ok)location='/dashboard'}
+async function register(){let u=document.getElementById('u').value,p=document.getElementById('p').value;let r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});let j=await r.json();document.getElementById('m').textContent=j.ok?'Registered! Now login':(j.error||'failed')}
+ping()
+</script></body></html>

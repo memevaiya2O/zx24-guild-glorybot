@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+accounts.json
+token_cache.json
+devices.json
+users.json
+coupons.json
+notices.json
+clan_history.json
+clan_state.json
+monitor.log
+teams/*
+!teams/.gitkeep
+assets/*
+!assets/.gitkeep
+*.log
+.env

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZX24 Dashboard</title>
+<style>body{font-family:system-ui;background:#0b1020;color:#e8ecf8;margin:0;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:1000px;margin:auto}.card{background:#141b33;padding:18px;border-radius:14px}h1{text-align:center}.big{font-size:28px;font-weight:800}button{padding:10px 14px;border:0;border-radius:8px;background:#22c55e;font-weight:700;cursor:pointer}input{padding:10px;border-radius:8px;border:1px solid #2a355e;background:#0d1328;color:#fff}</style></head>
+<body><h1>⚡ ZX24 GLORY DASHBOARD</h1><p style="text-align:center;color:#8ea0c9">Guild 3107862595 · BD · <span id="ping"></span></p>
+<div class="grid">
+<div class="card">Accounts<div class="big" id="acc">-</div><div id="online"></div></div>
+<div class="card">Matches<div class="big" id="mat">-</div><div id="exp"></div></div>
+<div class="card">Glory<div class="big" id="glo">-</div><div>bot glory (glory.json)</div></div>
+<div class="card">Guild 3107862595<div class="big" id="gm">-</div><div id="gd"></div></div>
+</div>
+<div style="max-width:1000px;margin:16px auto" class="card"><h3>Guild Check</h3>
+<input id="gid" value="3107862595" size="14"> <button onclick="guild()">Check Guild</button>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<p style="color:#fbbf24;font-size:13px">⚠️ No players yet = no accounts.json. Create accounts first (wizard mode), then guild join happens automatically.</p></div>
+<script>
+async function load(){try{let s=await (await fetch('/api/stats')).json();document.getElementById('acc').textContent=s.total_accounts??0;document.getElementById('online').textContent='online: '+(s.total_online??0);document.getElementById('mat').textContent=s.total_matches??0;document.getElementById('exp').textContent='exp gained: '+(s.total_gained_exp??0);document.getElementById('glo').textContent=s.total_glory??0;let p=await (await fetch('/api/ping')).json();document.getElementById('ping').textContent=p.pong?'online ✅':'down'}catch(e){}}
+async function guild(){let id=document.getElementById('gid').value;let j=await (await fetch('/api/clan/info?clan_id='+id+'&region=BD')).json();document.getElementById('out').textContent=JSON.stringify(j,null,2);document.getElementById('gm').textContent=j.member_count??0;document.getElementById('gd').textContent=(j.clan_name||'')+' · glory '+(j.total_glory??0)}
+load();setInterval(load,5000)
+</script></body></html>
