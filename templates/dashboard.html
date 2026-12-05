@@ -9,13 +9,17 @@
 <div class="card">Glory<div class="big" id="glo">-</div><div>bot glory (glory.json)</div></div>
 <div class="card">Guild 3107862595<div class="big" id="gm">-</div><div id="gd"></div></div>
 </div>
-<div style="max-width:1000px;margin:16px auto" class="card"><h3>🤖 Bots in Guild 3107862595</h3><div id="bots"></div>
-<p style="color:#8ea0c9;font-size:13px">MOCK bots = local test only. Real game guild-এ আসতে VPS-এ আসল অ্যাকাউন্ট লাগবে (run_guild_3107862595.sh)</p></div>
+<div style="max-width:1000px;margin:16px auto" class="card"><h3>🤖 Bots in Guild 3107862595</h3>
+<button onclick="startBots()" style="background:#f59e0b">▶ Add Bots to Guild (Dashboard Control)</button>
+<span id="botmsg" style="margin-left:10px;color:#22c55e"></span>
+<div id="bots" style="margin-top:12px"></div>
+<p style="color:#8ea0c9;font-size:13px">Dashboard Bot Control: POST /api/bots/start — local test bots. Real game guild-এ আসতে VPS-এ আসল অ্যাকাউন্ট লাগবে (run_guild_3107862595.sh)</p></div>
 <div style="max-width:1000px;margin:16px auto" class="card"><h3>Guild Check</h3>
 <input id="gid" value="3107862595" size="14"> <button onclick="guild()">Check Guild</button>
 <pre id="out" style="white-space:pre-wrap"></pre></div>
 <script>
 async function load(){try{let s=await (await fetch('/api/stats')).json();document.getElementById('acc').textContent=s.total_accounts??0;document.getElementById('online').textContent='online: '+(s.total_online??0);document.getElementById('mat').textContent=s.total_matches??0;document.getElementById('exp').textContent='exp gained: '+(s.total_gained_exp??0);document.getElementById('glo').textContent=s.total_glory??0;let p=await (await fetch('/api/ping')).json();document.getElementById('ping').textContent=p.pong?'online ✅':'down';let bots=document.getElementById('bots');if(bots){bots.innerHTML=(s.accounts||[]).map(a=>`<div style="padding:8px;border-bottom:1px solid #222">✅ <b>${a.nickname}</b> · UID:${a.uid} · Guild:${a.clan_id||'-'} · Status:<b style="color:#22c55e">${a.status}</b> · Lv${a.level} · EXP:${a.current_exp} · Matches:${a.matches}</div>`).join('')||'<p style="color:#8ea0c9">No bots yet</p>'}}catch(e){}}
 async function guild(){let id=document.getElementById('gid').value;let j=await (await fetch('/api/clan/info?clan_id='+id+'&region=BD')).json();document.getElementById('out').textContent=JSON.stringify(j,null,2);document.getElementById('gm').textContent=j.member_count??0;document.getElementById('gd').textContent=(j.clan_name||'')+' · glory '+(j.total_glory??0)}
+async function startBots(){let m=document.getElementById('botmsg');m.textContent='adding...';try{let r=await fetch('/api/bots/start',{method:'POST'});let j=await r.json();m.textContent=j.ok?('✅ Added: '+j.bots.join(', ')):(j.error||'failed');load()}catch(e){m.textContent='error: '+e}}
 load();setInterval(load,5000)
 </script></body></html>
